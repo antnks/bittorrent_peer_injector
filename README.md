@@ -17,6 +17,8 @@ python3 fake_tracker.py -p 1337 1.2.3.4:12345
 
 Now add this additional url to your tracker list: `http://127.0.0.1:1337/announce`
 
+After a peer has been successfully injected, the fake tracker script can be shut down.
+
 ## Go tracker-less!
 
 Using this hack you can transfer data over bittorrent protocol without deploying a full-featured tracker or without using thirdparty trackers.
