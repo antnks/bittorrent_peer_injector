@@ -17,3 +17,6 @@ python3 fake_tracker.py -p 1337 1.2.3.4:12345
 
 Now add this additional url to your tracker list: `http://127.0.0.1:1337/announce`
 
+## About
+
+The code was written by Gemini 3.1 Pro and reviewed/tested by a human (me).
