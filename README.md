@@ -13,5 +13,7 @@ To workaround this, we run a script, that acts as a localhost bittorrent tracker
 ```
 python3 fake_tracker.py -p 1337 1.2.3.4:12345
 ```
-Now add this additional url to your tracker list: `http://0.0.0.0:1337/announce`
+(by default it only listens on 127.0.0.1)
+
+Now add this additional url to your tracker list: `http://127.0.0.1:1337/announce`
 
