@@ -26,4 +26,6 @@ When creating a torrent, specify tracker URL as `http://127.0.0.1:1337/announce`
 
 ## About
 
+The readme is written by a human (me).
+
 The code was written by Gemini 3.1 Pro and reviewed/tested by a human (me).
