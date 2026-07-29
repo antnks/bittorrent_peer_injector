@@ -100,17 +100,33 @@ class TrackerHandler(BaseHTTPRequestHandler):
 
 	def log_message(self, format, *args):
 
+		# NOTE: BaseHTTPRequestHandler also routes log_error() through here, and
+		# that can happen *while* the request line is still being parsed - i.e.
+		# before self.path and self.headers exist. Never assume they're set.
+		path = getattr(self, 'path', None)
+		headers = getattr(self, 'headers', None)
+
+		timestamp = self.log_date_time_string()
+		user_agent = headers.get('User-Agent', 'Unknown') if headers else 'Unknown'
+
+		# Malformed / unparseable request: log the raw request line instead.
+		if path is None:
+			requestline = getattr(self, 'requestline', '') or '<none>'
+			try:
+				detail = format % args
+			except Exception:
+				detail = format
+			print(f"[{timestamp}] {self.client_address[0]} bad request {requestline!r} "
+			      f"({detail}) | UA: {user_agent}")
+			return
+
 		# Determine the endpoint hit
 		endpoint = "unknown"
-		if "announce" in self.path:
+		if "announce" in path:
 			endpoint = "/announce"
-		elif "scrape" in self.path:
+		elif "scrape" in path:
 			endpoint = "/scrape"
-		
-		# Extract Timestamp and User-Agent
-		timestamp = self.log_date_time_string()
-		user_agent = self.headers.get('User-Agent', 'Unknown')
-			
+
 		print(f"[{timestamp}] {self.client_address[0]} hit {endpoint} | UA: {user_agent}")
 
 
