@@ -153,7 +153,7 @@ if __name__ == "__main__":
 				"ip": ip,
 				"port": port
 			})
-			print(f"Registered fake peer: {ip}:{port}")
+			print(f"Registered a peer: {ip}:{port}")
 		except Exception as e:
 			print(f"Failed to parse peer argument '{peer}': {e}")
 			sys.exit(1)
